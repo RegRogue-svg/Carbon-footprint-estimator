@@ -25,3 +25,26 @@
     width: 250px;
     height: 100px;
 }
+#component-display-area {
+    border: 3px solid black;
+    border-radius: 4px;
+    background-color: #D3D3D3;
+}
+.percentage-bar{
+    display: inline-block;
+}
+#transport-percent {
+    background-color: blue;
+}
+#household-percent {
+    background-color: green;
+}
+#diet-percentage {
+    background-color: red;
+}
+#purchase-percentage {
+    background-color: purple;
+}
+#waste-percentage {
+    background-color: brown;
+}

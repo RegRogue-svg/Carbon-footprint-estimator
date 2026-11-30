@@ -376,20 +376,37 @@
                     <output>0 products</output>
                 </div>
             </div>
+            <div id="results-display" style="display: none;">
+                <h1>Your Carbon Footprint is...</h1>
+                <h1 id="footprint-display"></h1>
+            </div>
             <div class="button-compartment">
                 <button class="layout-button" id="next-button"><img class="button-img"
                         src="../Images/right-arrow.png"></button>
-                <a href="result.html"><button id="submit-button" style="display: none" onclick="calculateEmission()">Submit answers</button></a>
+                <button id="submit-button" style="display: none" onclick="calculateEmission(); displayEmission()">Submit answers</button>
             </div>
-        </div>
-        <div id="results-display" style="display: none;">
-            <h1>Your Carbon Footprint is...</h1>
-            <h1 id="footprint-display"></h1>
         </div>
     </div>
     <div id="stats-div" style="display: none">
-        <h2>Where your footprint came from</h2>
-        <h2>If everyone lived your lifestyle...</h2>
+        <div id="component-display-div">
+            <h2>Where your footprint came from</h2>
+            <div id="component-display-area">
+                <h3>Transportation</h3>
+                <div class="percentage-bar" id="transport-percentage"></div><p class="percent-text" id="transport-%"></p>
+                <h3>Household</h3>
+                <div class="percentage-bar" id="household-percentage"></div><p class="percent-text" id="house-%"></p>
+                <h3>Diet</h3>
+                <div class="percentage-bar" id="diet-percentage"></div><p class="percent-text" id="diet-%"></p>
+                <h3>Purchases</h3>
+                <div class="percentage-bar" id="purchase-percentage"></div><p class="percent-text" id="purchase-%"></p>
+                <h3>Waste</h3>
+                <div class="percentage-bar" id="waste-percentage"></div><p class="percent-text" id="waste-%"></p>
+            </div>
+        </div>
+        <div id="earth-display">
+            <h2>If everyone lived your lifestyle...</h2>
+            <div id="earths-display"></div>
+        </div>
     </div>
     <script src="../JS/estimator.js"></script>
 </body>

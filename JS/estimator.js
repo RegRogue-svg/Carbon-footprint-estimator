@@ -141,3 +141,18 @@ function calculateEmission() {
     wasteEmission = (GwasteEmissions + compostEmissions + disposableEmissions)*(1-recycleEmissions);
     totalEmission = transportEmission + houseEmission + foodEmission + purchaseEmission + wasteEmission;
 }
+let transportPercent = 0, householdPercent = 0, dietPercent = 0, foodPercent = 0, purchasePercent = 0;
+function displayEmission() {
+    document.getElementById("footprint-display").textContent = totalEmission + "Kg of CO2 per year";
+    questionCards[questionCards.length-1].style.display = 'none';
+    lastButton.style.visibility = 'hidden';
+    document.getElementById('results-display').style.display = 'inline-block';
+    document.getElementById('stats-div').style.display = 'inline-block';
+    document.getElementById('submit-button').style.visibility = 'hidden';
+    transportPercent = transportEmission/totalEmission;
+    householdPercent = houseEmission/totalEmission;
+    dietPercent = foodEmission/totalEmission;
+    purchasePercent = purchaseEmission/totalEmission;
+    wastePercent = wasteEmission/totalEmission;
+    document.getElementById('transport-percent').style.width = transportPercent + '%';
+}
