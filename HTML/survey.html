@@ -1,11 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Carbon footprint estimator</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/survey.css">
 </head>
+
 <body>
-    
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li>
+                <h3><a class="nav-option" href="../index.html">Home</a></h3>
+            </li>
+            <li>
+                <h3><a class="nav-option" href="../HTML/info.html">Statistics and reduction methods</a></h3>
+            </li>
+            <li>
+                <h3><a class="nav-option" href="../HTML/practice.html">Test Your Knowledge</a></h3>
+            </li>
+            <li>
+                <h3><a class="nav-option" href="../HTML/credits.html">Credits and external resources</a></h3>
+            </li>
+        </ul>
+    </nav>
+    <h1>Calculating your carbon footprint</h1>
+    <p>To calculate your carbon footprint, just answer these questions and your footprint will be calculated shortly!
+        Please note that rough estimates and averages, which are used to combine differnt possibilities, of
+        certain values are used when calculating your footprint, resulting in a small variation from your true
+        footprint.
+    </p>
+    <div id="display-area">
+        <div id="survey-card-layout">
+            <div class="button-compartment">
+                <button class="layout-button" id="last-button" style="visibility:hidden;"><img class="button-img"
+                        src="../Images/left-arrow.png"></button>
+            </div>
+            <div class="survey-card" id="commute-card">
+                <h3>How many miles do you often personally commute per week with...</h3>
+                <div class="commute-slider-div">
+                    <label for="gasoline-c-slider">Gasoline?</label>
+                    <div class="commute-slider">
+                        <span>0</span>
+                        <input type="range" id="gasoline-c-slider" name="gasoline-c-slider" min="0" max="1000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>1000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="commute-slider-div">
+                    <label for="diesel-c-slider">Diesel?</label>
+                    <div class="commute-slider">
+                        <span>0</span>
+                        <input type="range" id="diesel-c-slider" name="diesel-c-slider" min="0" max="1000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>1000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="commute-slider-div">
+                    <label for="hybrid-c-slider">Hybrid?</label>
+                    <div class="commute-slider">
+                        <span>0</span>
+                        <input type="range" id="hybrid-c-slider" name="hybrid-c-slider" min="0" max="1000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>1000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="commute-slider-div">
+                    <label for="electric-c-slider">Electric?</label>
+                    <div class="commute-slider">
+                        <span>0</span>
+                        <input type="range" id="electric-c-slider" name="electric-c-slider" min="0" max="1000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>1000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+            </div>
+            <div class="survey-card" id="public-transport-card">
+                <h3>How about public transport?</h3>
+                <div class="public-transport-slider-div">
+                    <label for="bus-slider">Bus?</label>
+                    <div class="public-transport-slider">
+                        <span>0</span>
+                        <input type="range" id="bus-slider" name="bus-slider" min="0" max="150" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>150</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="public-transport-slider-div">
+                    <label for="subway-slider">Subway/light rail?</label>
+                    <div class="public-transport-slider">
+                        <span>0</span>
+                        <input type="range" id="subway-slider" name="subway-slider" min="0" max="300" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>300</span>
+                    </div>
+                    <output>0</output>
+                </div>
+            </div>
+            <div class="survey-card" id="road-travel-card">
+                <h3>How about road trips?(per year)</h3>
+                <div class="road-travel-slider-div">
+                    <label for="gasoline-t-slider">Gasoline?</label>
+                    <div class="road-travel-slider">
+                        <span>0</span>
+                        <input type="range" id="gasoline-t-slider" name="gasoline-t-slider" min="0" max="5000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>5000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="road-travel-slider-div">
+                    <label for="diesel-t-slider">Diesel?</label>
+                    <div class="road-travel-slider">
+                        <span>0</span>
+                        <input type="range" id="diesel-t-slider" name="diesel-t-slider" min="0" max="5000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>5000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="road-travel-slider-div">
+                    <label for="hybrid-t-slider">Hybrid?</label>
+                    <div class="road-travel-slider">
+                        <span>0</span>
+                        <input type="range" id="hybrid-t-slider" name="hybrid-t-slider" min="0" max="5000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>5000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="road-travel-slider-div">
+                    <label for="electric-t-slider">Electric?</label>
+                    <div class="road-travel-slider">
+                        <span>0</span>
+                        <input type="range" id="electric-t-slider" name="electric-t-slider" min="0" max="5000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>5000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+            </div>
+
+            <div class="survey-card" id="travel-card">
+                <h3>How many miles do you travel per year by...</h3>
+                <div class="travel-slider-div">
+                    <label for="flight-slider">Flight?</label>
+                    <div class="travel-slider">
+                        <span>0</span>
+                        <input type="range" id="flight-slider" name="flight-slider" min="0" max="20000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>20000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="travel-slider-div">
+                    <label for="electric-train-slider">Electric Rail?</label>
+                    <div class="travel-slider">
+                        <span>0</span>
+                        <input type="range" id="electric-train-slider" name="electric-train-slider" min="0" max="3000"
+                            value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>3000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="travel-slider-div">
+                    <label for="diesel-train-slider">Diesel Rail?</label>
+                    <div class="travel-slider">
+                        <span>0</span>
+                        <input type="range" id="diesel-train-slider" name="diesel-train-slider" min="0" max="3000"
+                            value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>3000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+                <div class="travel-slider-div">
+                    <label for="boat-slider">Boat?</label>
+                    <div class="travel-slider">
+                        <span>0</span>
+                        <input type="range" id="boat-slider" name="boat-slider" min="0" max="4000" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + (this.value === this.max ? '+' : '')">
+                        <span>4000</span>
+                    </div>
+                    <output>0</output>
+                </div>
+            </div>
+            <div class="survey-card" id="household-card">
+                <div class="household-box">
+                    <label for="people-count">
+                        <h3>How many people live in your household?</h3>
+                    </label>
+                    <input type="number" id="people-count" name="people-count" min="1" value="1" step="1">
+                </div>
+                <div class="household-box">
+                    <label for="air-conditioning">
+                        <h3>How frequently do you use your air conditioning?</h3>
+                    </label>
+                    <div class="travel-slider">
+                        <span>0hrs</span>
+                        <input type="range" id="air-conditioning" name="air-conditioning" min="0" max="24" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'hr'+ (this.value != 1 ? 's' : '')">
+                        <span>24hrs</span>
+                    </div>
+                    <output>0hrs</output>
+                </div>
+            </div>
+            <div class="survey-card" id="energy-card">
+                <h3>How much kilowatt-hours of electricity do you use per month through...</h3>
+                <div class="electricity-slider-div">
+                    <label for="N-gas-slider">Natural Gas?</label>
+                    <div class="energy-slider">
+                        <span>0kWh</span>
+                        <input type="range" id="N-gas-slider" name="N-gas-slider" min="0" max="2000" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'kWh' + (this.value === this.max ? '+' : '')">
+                        <span>2000kWh</span>
+                    </div>
+                    <output>0kWh</output>
+                </div>
+                <div class="electricity-slider-div">
+                    <label for="coal-slider">Coal?</label>
+                    <div class="energy-slider">
+                        <span>0kWh</span>
+                        <input type="range" id="coal-slider" name="coal-slider" min="0" max="2000" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'kWh' + (this.value === this.max ? '+' : '')">
+                        <span>2000kWh</span>
+                    </div>
+                    <output>0kWh</output>
+                </div>
+                <div class="electricity-slider-div">
+                    <label for="renewable-slider">Renewable sources?</label>
+                    <div class="energy-slider">
+                        <span>0kWh</span>
+                        <input type="range" id="renewable-slider" name="renewable-slider" min="0" max="2000" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'kWh' + (this.value === this.max ? '+' : '')">
+                        <span>2000kWh</span>
+                    </div>
+                    <output>0kWh</output>
+                </div>
+            </div>
+            <div class="survey-card" id="food-card">
+                <div class="food-box">
+                    <label for="meat-input">
+                        <h3>How many times per week do you often consume meat products?</h3>
+                    </label>
+                    <input type="number" id="meat-input" name="meat-input" min="0" step="1" value="0">
+                </div>
+                <div class="food-box">
+                    <label for="dairy-input">
+                        <h3>How many times per week do you often consume dairy products?</h3>
+                    </label>
+                    <input type="number" id="dairy-input" name="dairy-input" min="0" step="1" value="0">
+                </div>
+            </div>
+            <div class="survey-card" id="purchase-card">
+                <div class="purchase-box">
+                    <label for="clothing-slider">
+                        <h3>How many items of clothes do you purchase in an average month?</h3>
+                    </label>
+                    <div class="purchase-slider">
+                        <span>0 items/month</span>
+                        <input type="range" id="clothing-slider" name="clothing-slider" min="0" max="20" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + ' item' + (this.value != 1 ? 's' : '') +'/month' + (this.value === this.max ? '+' : '')">
+                        <span>20 items/month</span>
+                    </div>
+                    <output>0 items/month</output>
+                </div>
+                <div class="purchase-box">
+                    <label for="electronic-slider">
+                        <h3>How many electronics do you purchase in an average year?</h3>
+                    </label>
+                    <div class="purchase-slider">
+                        <span>0 electronics/year</span>
+                        <input type="range" id="electronic-slider" name="electronic-slider" min="0" max="20" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + ' electronic'+ (this.value != 1 ? 's' : '') +'/year' + (this.value === this.max ? '+' : '')">
+                        <span>20 electronics/year</span>
+                    </div>
+                    <output>0 electronics/year</output>
+                </div>
+                <div class="purchase-box">
+                    <label for="secondhand-slider">
+                        <h3>How many secondhand items do you purchase in an average month?</h3>
+                    </label>
+                    <div class="purchase-slider">
+                        <span>0 items/month</span>
+                        <input type="range" id="secondhand-slider" name="secondhand-slider" min="0" max="20" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + ' item'+ (this.value != 1 ? 's' : '') +'/month' + (this.value === this.max ? '+' : '')">
+                        <span>20 items/month</span>
+                    </div>
+                    <output>0 items/month</output>
+                </div>
+                <div class="spend-box">
+                    <label for="spend-slider">
+                        <h3>Approximately how much money do you spend on non-essential purchases each month?</h3>
+                    </label>
+                    <div class="purchase-slider">
+                        <span>$0</span>
+                        <input type="range" id="spend-slider" name="spend-slider" min="0" max="3000" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = '$'+this.value + (this.value === this.max ? '+' : '')">
+                        <span>$3000</span>
+                    </div>
+                    <output>$0</output>
+                </div>
+            </div>
+            <div class="survey-card" id="waste-card">
+                <div class="waste-box">
+                    <label for="waste-slider">
+                        <h3>Approximately how many pounds of general household waste do you throw away each week?</h3>
+                    </label>
+                    <div class="waste-slider">
+                        <span>0lbs</span>
+                        <input type="range" id="waste-slider" name="waste-slider" min="0" max="100" value="0" step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'lb' + (this.value != 1 ? 's' : '') + (this.value === this.max ? '+' : '')">
+                        <span>100lbs</span>
+                    </div>
+                    <output>0lbs</output>
+                </div>
+                <div class="waste-box">
+                    <label for="recycle-slider">
+                        <h3>What percentage of your recyclable waste do you recycle?</h3>
+                    </label>
+                    <div class="waste-slider">
+                        <span>0%</span>
+                        <input type="range" id="recycle-slider" name="recycle-slider" min="0" max="100" value="0"
+                            step="1" oninput="this.parentElement.nextElementSibling.value = this.value + '%'">
+                        <span>100%</span>
+                    </div>
+                    <output>0%</output>
+                </div>
+                <div class="waste-box">
+                    <label for="compost-slider">
+                        <h3>Approximately how many pounds of food scraps do you compost each week?</h3>
+                    </label>
+                    <div class="waste-slider">
+                        <span>0lbs</span>
+                        <input type="range" id="compost-slider" name="compost-slider" min="0" max="20" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'lb' + (this.value === this.max ? '+' : '')">
+                        <span>20lbs</span>
+                    </div>
+                    <output>0lbs</output>
+                </div>
+                <div class="waste-box">
+                    <label for="disposable-slider">
+                        <h3>How many disposable products do you use per week?</h3>
+                    </label>
+                    <div class="waste-slider">
+                        <span>0 products</span>
+                        <input type="range" id="disposable-slider" name="disposable-slider" min="0" max="50" value="0"
+                            step="1"
+                            oninput="this.parentElement.nextElementSibling.value = this.value + 'product' + (this.value != 1 ? 's' : '') + (this.value === this.max ? '+' : '')">
+                        <span>50 products</span>
+                    </div>
+                    <output>0 products</output>
+                </div>
+            </div>
+            <div class="button-compartment">
+                <button class="layout-button" id="next-button"><img class="button-img"
+                        src="../Images/right-arrow.png"></button>
+                <a href="result.html"><button id="submit-button" style="display: none" onclick="calculateEmission()">Submit answers</button></a>
+            </div>
+        </div>
+        <div id="results-display" style="display: none;">
+            <h1>Your Carbon Footprint is...</h1>
+            <h1 id="footprint-display"></h1>
+        </div>
+    </div>
+    <div id="stats-div" style="display: none">
+        <h2>Where your footprint came from</h2>
+        <h2>If everyone lived your lifestyle...</h2>
+    </div>
+    <script src="../JS/estimator.js"></script>
 </body>
+
 </html>

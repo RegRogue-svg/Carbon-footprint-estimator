@@ -1,21 +1,4 @@
-#header-section {
-    background-image: url('../Images/main-background.jpg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    min-height: 400px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-#sub-hero{
-    font-size: 30px;
-}
-header, h1{
-    display: block;
-    font-size: 100px
-}
+/*This file defines CSS features for all of the pages*/
 .navbar{
     background-color: rgb(197, 250, 188);
 }
@@ -31,10 +14,4 @@ header, h1{
 }
 .center-text {
     text-align: center;
-}
-.why-div {
-    display: flex;
-}
-.section-image {
-    width: 50%;
 }

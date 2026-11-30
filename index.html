@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What is your Carbon Footprint?</title>
     <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="stylesheet" href="CSS/home.css">
 </head>
 <body>
     <nav class="navbar">
@@ -21,7 +22,7 @@
     <p class="center-text" id="sub-hero">Many people don't realize just how much carbon their normal lifestyle takes a toll on our planet.</p>
     <div>
         <h2>What is a carbon footprint?</h2>
-        <p>A carbon footprint is the total amount of greenhouse gases,
+        <p class="center-text" id="definition-text">A carbon footprint is the total amount of greenhouse gases,
              primarily carbon dioxide, that are released into the atmosphere as a result of an
             individual’s, organization's, product's, or activity's actions.
             It measures the environmental impact of everyday activities, including transportation,
@@ -29,25 +30,45 @@
     </div>
     <div>
         <h2>Why does your carbon footprint matter?</h2>
-        <div class="why-div">
-            <p class="section-text">Understanding your carbon footprint is important because 
+        <div class="image-text-pair">
+            <p class="left-justify">Understanding your carbon footprint is important because 
             it allows you to recognize how your everyday activities 
             and decisions contribute to climate change and environmental degradation.</p>
-            <img class="section-image" id="carbon-foot-image" src="Images/carbon-foot-image.jpg">
+            <img class="section-image" id="carbon-foot-image" src="Images/carbon-foot-image.jpg" alt="An image of a foot filled with Carbon Dioxide markings">
         </div>
-        <div class="why-div">
-            <img class="section-image" id="highway-image" src="Images/filled-highway.avif">
-            <p class="section-text">Actions such as driving vehicles, consuming electricity, purchasing products, 
+        <div class="image-text-pair">
+            <img class="section-image" id="highway-image" src="Images/filled-highway.avif" alt="A blurry highway filled with cars and red lights">
+            <p class="right-justify">Actions such as driving vehicles, consuming electricity, purchasing products, 
             and producing waste all contribute to greenhouse gas emissions, 
             which trap heat in the atmosphere and contribute to global warming.</p>
         </div>
-        <div class="why-div">
-            <p class="section-text">By understanding your carbon footprint, you can identify areas where you have 
+        <div class="image-text-pair">
+            <p class="left-justify">By understanding your carbon footprint, you can identify areas where you have 
             the greatest environmental impact and make more sustainable choices to reduce it. 
             Even small individual changes, when adopted by communities on a larger scale, 
             can collectively make a meaningful difference in protecting ecosystems, 
             conserving natural resources, and creating a healthier environment for future generations.</p>
-            <img class="section-image" id="environment-globe-image" src="Images/environment-globe.jpeg">
+            <img class="section-image" id="environment-globe-image" src="Images/environment-globe.jpeg" alt="A picture of nature with a pristine glass globe on it.">
+        </div>
+        <p class="link-text center-text">Find out more about carbon footprints <a href="HTML/info.html">here</a>.</p>
+    </div>
+    <div>
+        <h2>Take Action</h2>
+        <div class="image-text-pair">
+            <div class="text-div" id="survey-div">
+                <h3>Learn about your Carbon Footprint</h3>
+                <p>Take this quick survey to find your own carbon footprint, as well as tips to reduce it!</p>
+                <button>Take Survey</button>
+            </div>
+            <img class="section-image" id="bar-graph-image" src="Images/bar-graph.png" alt="A clipart of a bar graph">
+        </div>
+        <div class="image-text-pair">
+            <div class="text-div">
+                <h3>See what you know</h3>
+                <p>This quick diagnostic test figures out what you know and what you don't know about carbon footprints and how to reduce them.</p>
+                <button>Take diagnostic</button>
+            </div>
+            <img class="section-image" id="clean-up-image" src="Images/environmental-clean-up.png" alt="A clipart of people cleaning up the earth">
         </div>
     </div>
 </body>

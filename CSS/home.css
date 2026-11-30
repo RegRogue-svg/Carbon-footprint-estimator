@@ -1,0 +1,41 @@
+/*This file defines CSS features for specifically the home page*/
+#header-section {
+    background-image: url('../Images/main-background.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    min-height: 400px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#sub-hero{
+    font-size: 30px;
+}
+header, h1{
+    display: block;
+    font-size: 100px
+}
+h2{
+    text-align: center;
+    font-size: 50px;
+}
+.image-text-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.section-image {
+    width: 50%;
+}
+.right-justify {
+    text-align: right;
+}
+.left-justify {
+    text-align: left;
+}
+.text-div {
+    width: 50%;
+    text-align: center;
+}

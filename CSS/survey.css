@@ -1,0 +1,27 @@
+#survey-card-layout{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px, 15px;
+    height: 400px
+}
+.survey-card {
+    display: none;
+}
+.button-img{
+    object-fit: contain;
+    width: 100%;
+}
+.layout-button {
+    width: 250px;
+    height: 100px;
+}
+.button-compatment{
+    width: 251px;
+    height: 101px;
+    display: inline-block;
+}
+#submit-button {
+    width: 250px;
+    height: 100px;
+}
