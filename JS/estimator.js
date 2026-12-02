@@ -149,10 +149,13 @@ function displayEmission() {
     document.getElementById('results-display').style.display = 'inline-block';
     document.getElementById('stats-div').style.display = 'inline-block';
     document.getElementById('submit-button').style.visibility = 'hidden';
-    transportPercent = transportEmission/totalEmission;
-    householdPercent = houseEmission/totalEmission;
-    dietPercent = foodEmission/totalEmission;
-    purchasePercent = purchaseEmission/totalEmission;
-    wastePercent = wasteEmission/totalEmission;
-    document.getElementById('transport-percent').style.width = transportPercent + '%';
+    transportPercent = (transportEmission/totalEmission) * 100;
+    householdPercent = (houseEmission/totalEmission) * 100;
+    dietPercent = (foodEmission/totalEmission) * 100;
+    purchasePercent = (purchaseEmission/totalEmission) * 100;
+    wastePercent = (wasteEmission/totalEmission) * 100;
+    document.getElementById('transport-percent').textContent = transportPercent + '%';
+    document.getElementById('transport-percent').value = transportPercent;
+    document.getElementById('household-percent').textContent = householdPercent + '%';
+    document.getElementById('household-percent').value = householdPercent
 }

@@ -32,6 +32,7 @@
 }
 .percentage-bar{
     display: inline-block;
+    height: 20px;
 }
 #transport-percent {
     background-color: blue;
