@@ -1,6 +1,23 @@
+html{
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
 label {
     display: inline;
 }
 #question-area{
     display: block;
+    display: flex;
+    align-items: center;
+    margin: 0 35%;
+}
+fieldset {
+    border: none;
+    justify-content: left;
+    align-items: left;
+    text-align: left;
+}
+#score-display {
+    font-size: 30px
 }

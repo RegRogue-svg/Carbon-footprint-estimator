@@ -67,6 +67,111 @@ function lastCard() {
 }
 lastButton?.addEventListener('click', lastCard);
 
+// 1. Store all values in a single object so they can be updated dynamically
+const state = {
+    CGas: 0, CDiesel: 0, CHybrid: 0, CElectric: 0,
+    PTBus: 0, PTSubway: 0,
+    RTGas: 0, RTDiesel: 0, RTHybrid: 0, RTElectric: 0,
+    flight: 0, boat: 0, ERail: 0, DRail: 0,
+    householdPeople: 1, airConditioning: 0, NGas: 0, coal: 0, renewable: 0,
+    meat: 0, dairy: 0,
+    clothes: 0, electronics: 0, secondhand: 0, nonEssential: 0,
+    waste: 0, recycle: 0, compost: 0, disposable: 0
+};
+
+// 2. Map HTML IDs to state keys (fixes the 'clothing-slider' typo too)
+const inputMap = {
+    'gasoline-c-slider': 'CGas',
+    'diesel-c-slider': 'CDiesel',
+    'hybrid-c-slider': 'CHybrid',
+    'electric-c-slider': 'CElectric',
+    'bus-slider': 'PTBus',
+    'subway-slider': 'PTSubway',
+    'gasoline-t-slider': 'RTGas',
+    'diesel-t-slider': 'RTDiesel',
+    'hybrid-t-slider': 'RTHybrid',
+    'electric-t-slider': 'RTElectric',
+    'flight-slider': 'flight',
+    'electric-train-slider': 'ERail',
+    'diesel-train-slider': 'DRail',
+    'boat-slider': 'boat',
+    'people-count': 'householdPeople',
+    'air-conditioning': 'airConditioning',
+    'N-gas-slider': 'NGas',
+    'coal-slider': 'coal',
+    'renewable-slider': 'renewable',
+    'meat-input': 'meat',
+    'dairy-input': 'dairy',
+    'clothing-slider': 'clothes',
+    'electronic-slider': 'electronics',
+    'secondhand-slider': 'secondhand',
+    'spend-slider': 'nonEssential',
+    'waste-slider': 'waste',
+    'recycle-slider': 'recycle',
+    'compost-slider': 'compost',
+    'disposable-slider': 'disposable'
+};
+
+// 3. Attach listeners cleanly using 'input' (updates live while dragging) or 'change'
+for (const [elementId, stateKey] of Object.entries(inputMap)) {
+    const el = document.getElementById(elementId);
+    if (el) {
+        el.addEventListener('input', (e) => {
+            state[stateKey] = Number(e.target.value) || 0;
+            calculateEmission();
+        });
+    }
+}
+
+// 4. Calculate emissions using the state object
+let totalEmission = 0;
+
+function calculateEmission() {
+    const weeksPerYear = 52 + (1 / 7);
+    const people = Math.max(1, state.householdPeople); // Prevents division by zero
+
+    const gasEmission = (state.CGas * 0.4 * weeksPerYear) + (state.RTGas * 0.4);
+    const dieselEmission = (state.CDiesel * 0.6 * weeksPerYear) + (state.RTDiesel * 0.6);
+    const hybridEmission = (state.CHybrid * 0.2 * weeksPerYear) + (state.RTHybrid * 0.2);
+    const electricEmission = (state.CElectric * 0.12 * weeksPerYear) + (state.RTElectric * 0.12);
+    const busEmission = state.PTBus * 0.07 * weeksPerYear;
+    const subwayEmission = state.PTSubway * 0.093 * weeksPerYear;
+    const flightEmission = state.flight * 0.23;
+    const boatEmission = state.boat * 0.35;
+    const ERailEmission = state.ERail * 0.05;
+    const DRailEmission = state.DRail * 0.14;
+
+    const transportEmission = gasEmission + dieselEmission + hybridEmission + electricEmission +
+        busEmission + subwayEmission + flightEmission + boatEmission + ERailEmission + DRailEmission;
+
+    const NGasEmission = state.NGas * 0.44 * 12;
+    const coalEmission = state.coal * 1.05 * 12;
+    const houseEmission = (NGasEmission + coalEmission) / people;
+
+    const veganEmission = 10.5 * weeksPerYear;
+    const meatEmission = state.meat * 3.30 * weeksPerYear;
+    const dairyEmission = state.dairy * 0.7 * weeksPerYear;
+    const foodEmission = meatEmission + dairyEmission + veganEmission;
+
+    const clothingEmission = state.clothes * 12 * 12;
+    const electronicEmission = state.electronics * 50;
+    const secondhandEmissions = state.secondhand * 1.5 * 12;
+    const nonEssentialEmissions = state.nonEssential * 0.2 * 12;
+    const purchaseEmission = clothingEmission + electronicEmission + secondhandEmissions + nonEssentialEmissions;
+
+    const GwasteEmissions = (state.waste * 0.28 * weeksPerYear) / people;
+    const recycleFactor = 0.3 * (state.recycle / 100);
+    const compostEmissions = (state.compost * -0.35 * weeksPerYear) / people;
+    const disposableEmissions = state.disposable * 0.1 * weeksPerYear;
+    const wasteEmission = (GwasteEmissions + compostEmissions + disposableEmissions) * (1 - recycleFactor);
+
+    totalEmission = transportEmission + houseEmission + foodEmission + purchaseEmission + wasteEmission;
+    totalEmission = totalEmission.toFixed(2);
+}
+
+
+//unused old code that doesn't work
+/*
 //This preserves values for each question for calculation.
 let CGas = 0, CDiesel = 0, CHybrid = 0, CElectric = 0, PTBus = 0, PTSubway = 0, RTGas = 0, RTDiesel = 0, RTHybrid = 0,
     RTElectric = 0, flight = 0, boat = 0, ERail = 0, DRail = 0, householdPeople = 1, airConditioning = 0,
@@ -76,9 +181,9 @@ function updateValue(inputElement, valueStore) {
     valueStore = inputElement.value;
     console.log(valueStore);
 }
-document.getElementById('gasoline-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('gasoline-c-slider', CGas)));
-document.getElementById('diesel-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('diesel-c-slider', CDiesel)));
-document.getElementById('hybrid-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('hybrid-c-slider', CHybrid)));
+document.getElementById('gasoline-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('gasoline-c-slider'), CGas));
+document.getElementById('diesel-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('diesel-c-slider'), CDiesel));
+document.getElementById('hybrid-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('hybrid-c-slider'), CHybrid));
 document.getElementById('electric-c-slider')?.addEventListener('change', () => updateValue(document.getElementById('electric-c-slider', CElectric)));
 document.getElementById('bus-slider')?.addEventListener('change', () => updateValue(document.getElementById('bus-slider', PTBus)));
 document.getElementById('subway-slider')?.addEventListener('change', () => updateValue(document.getElementById('subway-slider', PTSubway)));
@@ -97,7 +202,7 @@ document.getElementById('coal-slider')?.addEventListener('change', () => updateV
 document.getElementById('renewable-slider')?.addEventListener('change', () => updateValue(document.getElementById('renewable-slider', renewable)));
 document.getElementById('meat-input')?.addEventListener('change', () => updateValue(document.getElementById('meat-input', meat)));
 document.getElementById('dairy-input')?.addEventListener('change', () => updateValue(document.getElementById('dairy-input', dairy)));
-document.getElementById('clothing-slider')?.addEventListener('change', () => updateValue(document.getElementById('clothing', clothes)));
+document.getElementById('clothing-slider')?.addEventListener('change', () => updateValue(document.getElementById('clothing-slider', clothes)));
 document.getElementById('electronic-slider')?.addEventListener('change', () => updateValue(document.getElementById('electronic-slider', electronics)));
 document.getElementById('secondhand-slider')?.addEventListener('change', () => updateValue(document.getElementById('secondhand-slider', secondhand)));
 document.getElementById('spend-slider')?.addEventListener('change', () => updateValue(document.getElementById('spend-slider', nonEssential)));
@@ -141,6 +246,7 @@ function calculateEmission() {
     wasteEmission = (GwasteEmissions + compostEmissions + disposableEmissions)*(1-recycleEmissions);
     totalEmission = transportEmission + houseEmission + foodEmission + purchaseEmission + wasteEmission;
 }
+    */
 let transportPercent = 0, householdPercent = 0, dietPercent = 0, foodPercent = 0, purchasePercent = 0;
 function displayEmission() {
     document.getElementById("footprint-display").textContent = totalEmission + "Kg of CO2 per year";
@@ -155,6 +261,7 @@ function displayEmission() {
     purchasePercent = (purchaseEmission/totalEmission) * 100;
     wastePercent = (wasteEmission/totalEmission) * 100;
     document.getElementById('transport-percent').textContent = transportPercent + '%';
+    document.getElementById('transport-percent').style.width = transportPercent + '%'
     document.getElementById('transport-percent').value = transportPercent;
     document.getElementById('household-percent').textContent = householdPercent + '%';
     document.getElementById('household-percent').value = householdPercent
