@@ -249,6 +249,7 @@ function calculateEmission() {
     */
 let transportPercent = 0, householdPercent = 0, dietPercent = 0, foodPercent = 0, purchasePercent = 0;
 function displayEmission() {
+    document.getElementById("submit-button").style.visibility = 'hidden';
     document.getElementById("footprint-display").textContent = totalEmission + "Kg of CO2 per year";
     questionCards[questionCards.length-1].style.display = 'none';
     lastButton.style.visibility = 'hidden';

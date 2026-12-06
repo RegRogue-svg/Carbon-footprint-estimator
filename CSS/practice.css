@@ -21,3 +21,10 @@ fieldset {
 #score-display {
     font-size: 30px
 }
+button {
+    background-color: #006c4b;
+    color: white;
+    font-size: 20px;
+    border-radius: 30px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}

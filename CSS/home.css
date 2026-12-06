@@ -1,5 +1,7 @@
 /*This file defines CSS features for specifically the home page*/
-
+body {
+    margin:0;
+}
 #header-section {
     background-image: url('../Images/main-background.jpg');
     background-repeat: no-repeat;
@@ -9,7 +11,10 @@
     width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start !important;
+}
+#hero-header{
+    margin:0 !important;
 }
 #sub-hero{
     font-size: 30px;
@@ -27,8 +32,15 @@ h2{
     align-items: center;
     justify-content: center;
 }
+hr{
+    margin: 50px;
+    border: solid 3px;
+}
 .section-image {
     width: 50%;
+}
+#environment-globe-image {
+    width: 52.5%;
 }
 .right-justify {
     text-align: right;
@@ -39,4 +51,52 @@ h2{
 .text-div {
     width: 50%;
     text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+.image-text-pair{
+    font-size: 30px;
+}
+.purpose-pair p {
+    padding: 20px;
+    width: 50%;
+}
+.action-pair p {
+    padding: 20px;
+}
+#definition-div {
+    background-color: rgb(116,71,43);
+    color: rgb(127, 247, 125);
+    padding: 10px
+}
+#link-div {
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:10px;
+}
+.link-text {
+    font-size: 40px;
+}
+button {
+    background-color: #006c4b;
+    color: white;
+    font-size: 40px;
+    border-radius: 30px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+.link-button{
+    display: inline-block;
+    border-radius: 10px;
+}
+
+.action-button {
+    width: 40%;
+}
+#bar-graph-image, #clean-up-image {
+    width: 30%;
+}
+#clean-up-image {
+    margin: 20px;
 }

@@ -1,207 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reducing your carbon footprint</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/styles.css">
     <link rel="stylesheet" href="../CSS/info.css">
 </head>
+
 <body>
     <nav class="navbar">
         <ul class="nav-list">
-            <li><h3><a class="nav-option" href="../index.html">Home</a></h3></li>
-            <li><h3><a class="nav-option" href="../HTML/survey.html">Carbon Footprint calculator</a></h3></li>
-            <li><h3><a class="nav-option" href="../HTML/practice.html">Test Your Knowledge</a></h3></li>
-            <li><h3><a class="nav-option" href="../HTML/credits.html">Additional resources</a></h3></li>
+            <li>
+                <h3><a class="nav-option" href="../index.html">Home</a></h3>
+            </li>
+            <li>
+                <h3><a class="nav-option" href="../HTML/survey.html">Carbon Footprint calculator</a></h3>
+            </li>
+            <li>
+                <h3><a class="nav-option" href="../HTML/practice.html">Test Your Knowledge</a></h3>
+            </li>
+            <li>
+                <h3><a class="nav-option" href="../HTML/credits.html">Additional resources</a></h3>
+            </li>
         </ul>
     </nav>
     <div id="main">
-    <h1>The status quo</h1>
-    <p>The current projected output for 2026 is 43.3 billion metric tons (Gt) of CO₂, roughly 5 metric tons per person.</p>
-    <p>More prominently powerful countries turn out to be the biggest carbon emitters in the world, as shown in the table</p>
-    <table>
-        <caption>Major contributors to CO₂ emissions for 2024</caption>
-        <thead>
-            <tr>
-                <th class="table-box">Country/Contributor</th>
-                <th class="table-box">Total CO₂ emissions (tons)</th>
-                <th class="table-box">CO₂ emissions per capita (tons)</th>
-                <th class="table-box">share of the world (%)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td class="table-box">Total</td>
-                <td class="table-box">39,632,664,219</td>
-                <td class="table-box">4.89</td>
-                <td class="table-box">100%</td>
-            </tr>
-            <tr>
-                <td class="table-box">China</td>
-                <td class="table-box">13,124,727,993</td>
-                <td class="table-box">9.13</td>
-                <td class="table-box">33.1%</td>
-            </tr>
-            <tr>
-                <td class="table-box">United States</td>
-                <td class="table-box">4,632,164,876</td>
-                <td class="table-box">13.59</td>
-                <td class="table-box">11.7%</td>
-            </tr>
-            <tr>
-                <td class="table-box">India</td>
-                <td class="table-box">3,153,829,130</td>
-                <td class="table-box">2.19</td>
-                <td class="table-box">8.0%</td>
-            </tr>
-            <tr>
-                <td class="table-box">Russia</td>
-                <td class="table-box">2,009,154,097</td>
-                <td class="table-box">14.06</td>
-                <td class="table-box">5.1%</td>
-            </tr>
-            <tr>
-                <td class="table-box">Palau</td>
-                <td class="table-box">1,465,894</td>
-                <td class="table-box">63.73</td>
-                <td class="table-box">&lt;0.01%</td>
-            </tr>
-        </tbody>
-    </table>
-    <p>Although the table does show how more developed and powerful countries emit more carbon,
-         it also shows how being in a high-emitting country doesn't necessarily mean that you emit more carbon,
-          as shown thorugh palau.</p>
-
-    <h2>It wasn't always like this</h2>
-    <p>Carbon emissions mainly increase through the natural population growth and the increased needs for resources, 
-        but recent technological advancements, such as industrialization, have increased the rate in which our carbon emissions rise. 
-        The increased energy usage and the exponentially growing population lead to unprecedented levels of carbon in the atmosphere, heating up our planet in the process.</p>
-    <img src="../Images/CO2-graph-short.png" alt="A graph of the recent Carbon Dioxide emissions since 1750">
-    <p>This graph shows how only recently has the carbon emissions began to exponentially grow.</p>
-    <img src="../Images/CO2-graph-long.png" alt="A graph of the long-term Carbon Dioxide levels since 800,000 years ago, showing how we broke the natural cycle.">
-    <p>This graph shows how although Earth naturally has peaks, anthropogenic sources of carbon have destabilized the cycle and risen carbon dioxide levels to sky-high levels.</p>
-
-    <h1>Breaking down your footprint</h1>
-    <h2>Many of your activities and resources influence how much carbon you emit.</h2> 
-    <p>From the way you travel to the food they eat, nearly every common daily activiy has an environmental impact. Your footprint can be divided into many major categories,
-        each contributing in their own way. Understanding these sources can help identify which activities have the greatest environmental impact and what changes have the greatest inpact.
-    </p>
-    <h2>So what makes up your carbon footprint?</h2>
-    <div class="card-layout">
-        <div class="card">
-            <img src="../Images/transport-card-image.jpeg" alt="A filled highway">
-            <h3>Transportation</h3>
-            <p>Transportation is one of the major contributors to greenhouse gas emissions. 
-                Cars, airplanes, trucks, and other vehicles release carbon dioxide through the combustion of fossil fuels. 
-                The distance traveled, type of vehicle, and fuel efficiency all influence the amount of emissions produced.</p>
+        <div id="status-div">
+        <h1>The status quo</h1>
+        <p>The current projected output for 2026 is 43.3 billion metric tons (Gt) of CO₂, roughly 5 metric tons per
+            person.</p>
+        <p>More prominently powerful countries turn out to be the biggest carbon emitters in the world, as shown in the
+            table</p>
+            <table>
+                <caption>Major contributors to CO₂ emissions for 2024</caption>
+                <thead>
+                    <tr>
+                        <th class="table-box">Country/Contributor</th>
+                        <th class="table-box">Total CO₂ emissions (tons)</th>
+                        <th class="table-box">CO₂ emissions per capita (tons)</th>
+                        <th class="table-box">share of the world (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="table-box">Total</td>
+                        <td class="table-box">39,632,664,219</td>
+                        <td class="table-box">4.89</td>
+                        <td class="table-box">100%</td>
+                    </tr>
+                    <tr>
+                        <td class="table-box">China</td>
+                        <td class="table-box">13,124,727,993</td>
+                        <td class="table-box">9.13</td>
+                        <td class="table-box">33.1%</td>
+                    </tr>
+                    <tr>
+                        <td class="table-box">United States</td>
+                        <td class="table-box">4,632,164,876</td>
+                        <td class="table-box">13.59</td>
+                        <td class="table-box">11.7%</td>
+                    </tr>
+                    <tr>
+                        <td class="table-box">India</td>
+                        <td class="table-box">3,153,829,130</td>
+                        <td class="table-box">2.19</td>
+                        <td class="table-box">8.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="table-box">Russia</td>
+                        <td class="table-box">2,009,154,097</td>
+                        <td class="table-box">14.06</td>
+                        <td class="table-box">5.1%</td>
+                    </tr>
+                    <tr>
+                        <td class="table-box">Palau</td>
+                        <td class="table-box">1,465,894</td>
+                        <td class="table-box">63.73</td>
+                        <td class="table-box">&lt;0.01%</td>
+                    </tr>
+                </tbody>
+            </table>
+        <p>Although the table does show how more developed and powerful countries emit more carbon,
+            it also shows how being in a high-emitting country doesn't necessarily mean that you emit more carbon,
+            as shown thorugh palau.</p>
+            </div>
+        <hr>
+            <div id="graph-text-div">
+                <h2>It wasn't always like this</h2>
+                <p>Carbon emissions mainly increase through the natural population growth and the increased needs for
+                    resources,
+                    but recent technological advancements, such as industrialization, have increased the rate in which
+                    our carbon emissions rise.
+                    The increased energy usage and the exponentially growing population lead to unprecedented levels of
+                    carbon in the atmosphere, heating up our planet in the process.</p>
+            </div>
+             <div id="text-graph-pair">
+                <div class="graph-div">
+                <figure>
+                    <img src="../Images/CO2-graph-short.png" id="short-graph"
+                        alt="A graph of the recent Carbon Dioxide emissions since 1750">
+                    <figcaption>
+                        <p>This graph shows how only recently has the carbon emissions began to exponentially grow.</p>
+                    </figcaption>
+                </figure>
+                </div>
+                <div class="graph-div">
+                <figure>
+                    <img src="../Images/CO2-graph-long.png" id="long-graph"
+                        alt="A graph of the long-term Carbon Dioxide levels since 800,000 years ago, showing how we broke the natural cycle.">
+                    <figcaption>
+                        <p>This graph shows how although Earth naturally has Carbon peaks, anthropogenic sources of carbon have
+                            destabilized the cycle and risen carbon dioxide levels to sky-high levels.</p>
+                    </figcaption>
+                </figure>
+                </div>
         </div>
-        <div class="card">
-            <img src="../Images/household-card-image.jpeg" alt="A nice picture of a house">
-            <h3>Household energy</h3>
-            <p>The electricity and energy used in homes contribute to an individual's carbon footprint. 
-                Activities such as heating, air conditioning, lighting, and operating appliances can generate emissions, 
-                particularly when electricity comes from fossil fuel sources such as coal and natural gas.</p>
+        <hr>
+        <h1>Breaking down your footprint</h1>
+        <h2>Many of your activities and resources influence how much carbon you emit.</h2>
+        <p>From the way you travel to the food they eat, nearly every common daily activiy has an environmental impact.
+            Your footprint can be divided into many major categories,
+            each contributing in their own way. Understanding these sources can help identify which activities have the
+            greatest environmental impact and what changes have the greatest inpact.
+        </p>
+        <h2 style="text-align: center;">So what makes up your carbon footprint?</h2>
+        <div class="card-layout">
+            <div class="card">
+                <img src="../Images/transport-card-image.jpeg" alt="A filled highway">
+                <h3>Transportation</h3>
+                <p>Transportation is one of the major contributors to greenhouse gas emissions.
+                    Cars, airplanes, trucks, and other vehicles release carbon dioxide through the combustion of fossil
+                    fuels.
+                    The distance traveled, type of vehicle, and fuel efficiency all influence the amount of emissions
+                    produced.</p>
+            </div>
+            <div class="card">
+                <img src="../Images/household-card-image.jpeg" alt="A nice picture of a house">
+                <h3>Household energy</h3>
+                <p>The electricity and energy used in homes contribute to an individual's carbon footprint.
+                    Activities such as heating, air conditioning, lighting, and operating appliances can generate
+                    emissions,
+                    particularly when electricity comes from fossil fuel sources such as coal and natural gas.</p>
+            </div>
+            <div class="card">
+                <img src="../Images/food-card-image.jpg" alt="An assortment of many foods">
+                <h3>Food and diet</h3>
+                <p>Food production contributes to greenhouse gas emissions through agriculture, livestock farming, food
+                    processing, and transportation.
+                    Different foods have different environmental impacts, with certain animal products generally
+                    producing more emissions than plant-based foods.
+                    Food waste also contributes to emissions when discarded food decomposes in landfills.</p>
+            </div>
+            <div class="card">
+                <img src="../Images/manufacture-card-image.jpeg" alt="An assortment of many products">
+                <h3>Consumption and Purchasing</h3>
+                <p>The products people purchase also contribute to their carbon footprints.
+                    Manufacturing clothing, electronics, furniture, and other goods requires energy and raw materials,
+                    often generating substantial greenhouse gas emissions.
+                    Transportation and distribution further increase the environmental impact of consumer products.</p>
+            </div>
+            <div class="card">
+                <img src="../Images/trash-card-image.jpeg" alt="A picture of a landfill">
+                <h3>Waste Production</h3>
+                <p>Improper waste disposal can contribute to greenhouse gas emissions, particularly when organic
+                    materials decompose in landfills and release methane.
+                    Additionally, producing and disposing of single-use products requires energy and resources,
+                    increasing their overall environmental impact.</p>
+            </div>
         </div>
-        <div class="card">
-            <img src="../Images/food-card-image.jpg" alt="An assortment of many foods">
-            <h3>Food and diet</h3>
-            <p>Food production contributes to greenhouse gas emissions through agriculture, livestock farming, food processing, and transportation. 
-                Different foods have different environmental impacts, with certain animal products generally producing more emissions than plant-based foods. 
-                Food waste also contributes to emissions when discarded food decomposes in landfills.</p>
+        <hr>
+        <h1>Reducing your footprint</h1>
+        <p>Now that you have understood just how each category contributes to your carbon footprint, opportunities to
+            reduce it can be identified.
+            Although some emissions are difficult to avoid entirely, individuals can significantly reduce their
+            environmental impact through changes in transportation, energy consumption, dietary habits, and purchasing
+            decisions.
+            By adopting environmentally conscious practices and reducing unnecessary consumption, people can contribute
+            to the collective effort to combat climate change and preserve natural resources for future generations.
+        </p>
+        <div class="card-layout">
+            <div class="card">
+                <img src="../Images/transport-solution-image.jpeg" alt="An image of someone riding a bike">
+                <h3>Use Sustainable transportation</h3>
+                <p>Transportation emissions can be reduced by walking, cycling, carpooling, or using public
+                    transportation instead of driving individually.
+                    When driving is necessary, choosing fuel-efficient or electric vehicles can further reduce
+                    emissions.</p>
+                <h4>Practical actions</h4>
+                <ul>
+                    <li>Walk or bike for shorter distances.</li>
+                    <li>Use public transportation whenever possible.</li>
+                    <li>Carpool with friends, family, or coworkers.</li>
+                    <li>Reduce unnecessary vehicle trips.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <img src="../Images/energy-solution-image.jpg" alt="A detailed image of solar panels and wind turbines">
+                <h3>Conserve energy</h3>
+                <p>Reducing household energy consumption helps decrease the emissions associated with electricity
+                    generation.
+                    Using energy-efficient appliances, turning off unused electronics, and adjusting heating and cooling
+                    systems can reduce unnecessary energy use.</p>
+                <h4>Practical actions</h4>
+                <ul>
+                    <li>Turn off lights and electronics when not in use.</li>
+                    <li>Use energy-efficient LED lighting.</li>
+                    <li>Adjust thermostats to conserve heating and cooling energy.</li>
+                    <li>Consider renewable energy sources such as solar power.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <img src="../Images/food-solution-image.jpg" alt="A diagram of a fork holding the Earth">
+                <h3>Follow a Sustainable diet</h3>
+                <p>Food production contributes to greenhouse gas emissions through agriculture, livestock farming, and
+                    transportation.
+                    Choosing more plant-based foods, reducing food waste, and purchasing locally produced foods when
+                    practical can help lower the environmental impact of your diet.</p>
+                <h4>Practical actions</h4>
+                <ul>
+                    <li>Incorporate more plant-based meals into your diet.</li>
+                    <li>Avoid purchasing more food than necessary.</li>
+                    <li>Store food properly to prevent spoilage.</li>
+                    <li>Compost suitable food scraps.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <img src="../Images/manufacturing-solution-image.jpg"
+                    alt="An image of 3 cans showing ways to preserve goods">
+                <h3>Reduce Consumption</h3>
+                <p>Manufacturing and transporting consumer products require significant amounts of energy and resources.
+                    Purchasing fewer unnecessary items, choosing durable products, and reusing existing belongings can
+                    reduce the emissions associated with production and distribution.</p>
+                <h4>Practical actions</h4>
+                <ul>
+                    <li>Purchase only what you need.</li>
+                    <li>Choose reusable products over disposable alternatives.</li>
+                    <li>Repair damaged belongings instead of immediately replacing them.</li>
+                    <li>Donate or purchase secondhand clothing and other goods.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <img src="../Images/waste-solution-image.jpeg"
+                    alt="An image of recycling bins for different recyclable items">
+                <h3>Minimize Waste and Recycle</h3>
+                <p>Reducing waste helps conserve natural resources and minimizes emissions associated with manufacturing
+                    and landfill disposal.
+                    Recycling materials such as paper, glass, metals, and certain plastics also reduces the need to
+                    extract and process new raw materials.</p>
+                <h4>Practical actions</h4>
+                <ul>
+                    <li>Separate recyclable materials from general waste.</li>
+                    <li>Avoid unnecessary single-use plastics.</li>
+                    <li>Reuse containers and packaging.</li>
+                    <li>Compost food scraps when possible.</li>
+                </ul>
+            </div>
         </div>
-        <div class="card">
-            <img src="../Images/manufacture-card-image.jpeg" alt="An assortment of many products">
-            <h3>Consumption and Purchasing</h3>
-            <p>The products people purchase also contribute to their carbon footprints. 
-                Manufacturing clothing, electronics, furniture, and other goods requires energy and raw materials, often generating substantial greenhouse gas emissions. 
-                Transportation and distribution further increase the environmental impact of consumer products.</p>
-        </div>
-        <div class="card">
-            <img src="../Images/trash-card-image.jpeg" alt="A picture of a landfill">
-            <h3>Waste Production</h3>
-            <p>Improper waste disposal can contribute to greenhouse gas emissions, particularly when organic materials decompose in landfills and release methane. 
-                Additionally, producing and disposing of single-use products requires energy and resources, increasing their overall environmental impact.</p>
-        </div>
-    </div>
-    <h1>Reducing your footprint</h1>
-    <p>Now that you have understood just how each category contributes to your carbon footprint, opportunities to reduce it can be identified. 
-        Although some emissions are difficult to avoid entirely, individuals can significantly reduce their environmental impact through changes in transportation, energy consumption, dietary habits, and purchasing decisions. 
-        By adopting environmentally conscious practices and reducing unnecessary consumption, people can contribute to the collective effort to combat climate change and preserve natural resources for future generations.
-    </p>
-    <div class="card-layout">
-        <div class="card">
-            <img src="../Images/transport-solution-image.jpeg" alt="An image of someone riding a bike">
-            <h3>Use Sustainable transportation</h3>
-            <p>Transportation emissions can be reduced by walking, cycling, carpooling, or using public transportation instead of driving individually. 
-                When driving is necessary, choosing fuel-efficient or electric vehicles can further reduce emissions.</p>
-            <h4>Practical actions</h4>
-            <ul>
-                <li>Walk or bike for shorter distances.</li>
-                <li>Use public transportation whenever possible.</li>
-                <li>Carpool with friends, family, or coworkers.</li>
-                <li>Reduce unnecessary vehicle trips.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <img src="../Images/energy-solution-image.jpg" alt="A detailed image of solar panels and wind turbines">
-            <h3>Conserve energy</h3>
-            <p>Reducing household energy consumption helps decrease the emissions associated with electricity generation. 
-                Using energy-efficient appliances, turning off unused electronics, and adjusting heating and cooling systems can reduce unnecessary energy use.</p>
-            <h4>Practical actions</h4>
-            <ul>
-                <li>Turn off lights and electronics when not in use.</li>
-                <li>Use energy-efficient LED lighting.</li>
-                <li>Adjust thermostats to conserve heating and cooling energy.</li>
-                <li>Consider renewable energy sources such as solar power.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <img src="../Images/food-solution-image.jpg" alt="A diagram of a fork holding the Earth">
-            <h3>Follow a Sustainable diet</h3>
-            <p>Food production contributes to greenhouse gas emissions through agriculture, livestock farming, and transportation. 
-                Choosing more plant-based foods, reducing food waste, and purchasing locally produced foods when practical can help lower the environmental impact of your diet.</p>
-            <h4>Practical actions</h4>
-            <ul>
-                <li>Incorporate more plant-based meals into your diet.</li>
-                <li>Avoid purchasing more food than necessary.</li>
-                <li>Store food properly to prevent spoilage.</li>
-                <li>Compost suitable food scraps.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <img src="../Images/manufacturing-solution-image.jpg" alt="An image of 3 cans showing ways to preserve goods">
-            <h3>Reduce Consumption</h3>
-            <p>Manufacturing and transporting consumer products require significant amounts of energy and resources. 
-                Purchasing fewer unnecessary items, choosing durable products, and reusing existing belongings can reduce the emissions associated with production and distribution.</p>
-            <h4>Practical actions</h4>
-            <ul>
-                <li>Purchase only what you need.</li>
-                <li>Choose reusable products over disposable alternatives.</li>
-                <li>Repair damaged belongings instead of immediately replacing them.</li>
-                <li>Donate or purchase secondhand clothing and other goods.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <img src="../Images/waste-solution-image.jpeg" alt="An image of recycling bins for different recyclable items">
-            <h3>Minimize Waste and Recycle</h3>
-            <p>Reducing waste helps conserve natural resources and minimizes emissions associated with manufacturing and landfill disposal. 
-                Recycling materials such as paper, glass, metals, and certain plastics also reduces the need to extract and process new raw materials.</p>
-            <h4>Practical actions</h4>
-            <ul>
-                <li>Separate recyclable materials from general waste.</li>
-                <li>Avoid unnecessary single-use plastics.</li>
-                <li>Reuse containers and packaging.</li>
-                <li>Compost food scraps when possible.</li>
-            </ul>
-        </div>
-    </div>
-    <footer>
-        <p>Reducing your carbon footprint does not require completely changing your lifestyle overnight. 
-            Instead, it involves making conscious decisions that gradually minimize your environmental impact. 
-            While individual actions may seem insignificant on their own, widespread adoption of sustainable practices can collectively reduce greenhouse gas emissions and help combat climate change. 
-            By becoming more aware of daily habits and making environmentally responsible choices, everyone can contribute to building a more sustainable future.</p>
-    </footer>
+        <footer>
+            <p>Reducing your carbon footprint does not require completely changing your lifestyle overnight.
+                Instead, it involves making conscious decisions that gradually minimize your environmental impact.
+                While individual actions may seem insignificant on their own, widespread adoption of sustainable
+                practices can collectively reduce greenhouse gas emissions and help combat climate change.
+                By becoming more aware of daily habits and making environmentally responsible choices, everyone can
+                contribute to building a more sustainable future.</p>
+        </footer>
     </div>
 </body>
+
 </html>

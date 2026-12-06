@@ -1,3 +1,6 @@
+html {
+    text-align: center;
+}
 #survey-card-layout{
     display: flex;
     justify-content: space-between;
@@ -12,18 +15,32 @@
     object-fit: contain;
     width: 100%;
 }
+input[type="range"] {
+    width: 500px;
+    accent-color: #006C4B;
+    cursor: pointer;
+}
+label {
+    font-weight: bold;
+}
 .layout-button {
     width: 250px;
     height: 100px;
 }
-.button-compatment{
+.button-compartment{
     width: 251px;
     height: 101px;
     display: inline-block;
 }
+button {
+    background-color: rgb(210, 253, 203);
+    border: none;
+}
 #submit-button {
     width: 250px;
     height: 100px;
+    font-size: 20px;
+    font-weight: bold;
 }
 #component-display-area {
     border: 3px solid black;

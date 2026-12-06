@@ -11,3 +11,59 @@ caption{
     border-color: black;
     padding: 5px;
 }
+#status-div {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+#text-graph-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#text-graph-pair div {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 50%;
+}
+#short-graph {
+    width: 90%;
+}
+
+#long-graph {
+    width: 80%;
+}
+
+#graph-text-div {
+    text-align: center;
+    width: 100%;
+}
+.card-layout {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    gap:10px;
+}
+table {
+    margin-left: auto;
+    margin-right: auto;
+}
+.card {
+    display: inline-block;
+    align-items: center;
+    width: 40%;
+}
+.card img {
+    width: 90%;
+}
+footer {
+    font-weight: bold;
+    text-align: center;
+}
+hr {
+    margin: 10px, 30px;
+    border: solid, black, 3px;
+    border-radius: 3px;
+}
