@@ -1,15 +1,22 @@
+/*I wanted all of the content here to be centered*/
 html{
     justify-content: center;
     align-items: center;
     text-align: center;
 }
 label {
+    /*Formatting all question answers*/
     display: inline;
+    font-size: 20px;
+}
+#question-display {
+    font-size: 30px;
 }
 #question-area{
     display: block;
     display: flex;
     align-items: center;
+    /*Keeps the questions in the center, making thigs look more professional*/
     margin: 0 35%;
 }
 fieldset {

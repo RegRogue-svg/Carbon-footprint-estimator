@@ -1,4 +1,4 @@
-
+//This file's sole purpose is to store data about the questions that could be displayed in the practice test.
 let questionPool = [
     // SECTION 1: THE STATUS QUO
     {

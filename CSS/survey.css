@@ -1,20 +1,27 @@
+/*This file styles the specific elements in the survey page of the website*/
 html {
+    /*For concise pages like this that don't have much text, I always like to default to a centered text*/
     text-align: center;
 }
 #survey-card-layout{
     display: flex;
+    /*This basically pushes the 2 buttons at the ends to the edges of the div and then centers everything else between them*/
     justify-content: space-between;
     align-items: center;
     margin: 40px, 15px;
     height: 400px
 }
 .survey-card {
+    /* Unlike using style elements to alter small things on certain elements in html files,
+     this alters the small thing on multiple objects, which is why I put it in my css.*/
     display: none;
 }
 .button-img{
     object-fit: contain;
+    /*fits the image inside the button so that it encompasses all of the button*/
     width: 100%;
 }
+/*Basically selects all input values who fit a certain attribute*/
 input[type="range"] {
     width: 500px;
     accent-color: #006C4B;
@@ -33,6 +40,7 @@ label {
     display: inline-block;
 }
 button {
+    /*Basically makes the button part of the button (like the grey part) invisible, leaving only the image*/
     background-color: rgb(210, 253, 203);
     border: none;
 }
@@ -42,27 +50,51 @@ button {
     font-size: 20px;
     font-weight: bold;
 }
+#stats-div {
+    width: 90%;
+    justify-content: left;
+    text-align: left;
+    align-items: left;
+    padding: 10px;
+}
 #component-display-area {
     border: 3px solid black;
     border-radius: 4px;
+    padding-left: 20px;
     background-color: #D3D3D3;
 }
+
 .percentage-bar{
     display: inline-block;
-    height: 20px;
+    height: 25px;
+    max-width: 90%;
+    border-radius: 3px;
+    text-align: center;
 }
+.percentage-display{
+    max-width: 10%;
+}
+/*Changing the color of each bar in the bar graph to make it look more interesting.*/
 #transport-percent {
     background-color: blue;
 }
 #household-percent {
     background-color: green;
 }
-#diet-percentage {
+#diet-percent {
     background-color: red;
 }
-#purchase-percentage {
+#purchase-percent {
     background-color: purple;
 }
-#waste-percentage {
+#waste-percent {
     background-color: brown;
+}
+/*This makes the link button in this page fit the style of the other buttons.*/
+#guide-button {
+    background-color: #006c4b;
+    color: white;
+    font-size: 25px;
+    border-radius: 10px;
+    font-family: "Fraunces", ui-serif, Georgia, serif;
 }
